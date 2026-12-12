@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Лабиринт РГГУ</title>
-<meta name="claude:search" content="Пиксельная игра-викторина в лабиринте: игрок ведёт человечка в синей толстовке к одному из трёх выходов-ответов на вопрос. По пути он подбирает оружие и зелья и сражается с бродячими монстрами в битвах из мини-игр: поймать момент удара, отбить прыжок, нажать нужную стрелку, уклониться от огней. У ворот кат-сцена: страж пропускает или побеждает героя одним ударом, в финале вручается большой кубок. Ретро-стиль 8-бит, осенний кампус, три уровня, фоновая музыка. Подстраивается под компьютер и телефон.">
+<meta name="claude:search" content="Пиксельная игра-викторина в лабиринте: игрок ведёт человечка в синей толстовке к одному из трёх выходов-ответов на вопрос. По пути он подбирает оружие и зелья и сражается с бродячими монстрами в битвах из мини-игр: поймать момент удара, отбить прыжок, нажать нужную стрелку, уклониться от огней. У ворот кат-сцена: страж пропускает или побеждает героя одним ударом, в финале вручается большой кубок. Ретро-стиль 8-бит, осенний кампус, три уровня, фоновая музыка. Подстраивается под компьютер и телефон; на широком экране по бокам фотография и баннер-приглашение познакомиться с программистом.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -145,10 +145,41 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .ls #bmenu{flex-wrap:wrap!important}.ls #bmenu .btn{flex:1 1 40%!important}.ls #bctl .btn{min-height:48px}.ls #bact{min-height:96px!important}
 .ls #bdir{flex-wrap:wrap!important}.ls #bdir .btn{flex:1 1 40%!important;min-height:56px!important;width:auto}
 .ls #win .panel{display:grid;grid-template-columns:auto minmax(0,250px);column-gap:14px;align-items:center;width:auto}.ls #win canvas{grid-row:1/4;margin:0}.ls #win h2,.ls #win p{margin:0}
-@media (prefers-reduced-motion:reduce){.dmg{animation-duration:.01s}.card{transition:none}}
+/* desktop: photo on the left and an invitation banner on the right, in the free space beside the game */
+.side{display:none;position:fixed;top:50%;width:var(--side);transform:translateY(-50%);pointer-events:none}
+.sides .side{display:block}
+#sideL{left:calc((100vw - var(--W)) / 4 - var(--side) / 2)}#sideR{right:calc((100vw - var(--W)) / 4 - var(--side) / 2)}
+.photo{pointer-events:auto;position:relative;padding:8px;background:var(--gold);box-shadow:inset -3px -3px 0 #b8832a,inset 3px 3px 0 #ffe7a0,0 0 0 3px #0b1030,8px 10px 0 #05081c;transform:rotate(-2.5deg)}
+.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #0b1030}
+.photo::before,.photo::after{content:'';position:absolute;width:12px;height:12px;background:#fff0a0;box-shadow:inset -3px -3px 0 var(--gold);top:-6px;left:calc(50% - 6px)}
+.photo::after{top:auto;bottom:-6px}
+.banner{pointer-events:auto;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.banner .rod{height:10px;margin:0 2px;background:var(--gold);box-shadow:inset 0 -3px 0 #b8832a,inset 0 3px 0 #ffe7a0,0 3px 0 #0b1030;position:relative}
+.banner .rod::before,.banner .rod::after{content:'';position:absolute;top:-4px;width:18px;height:18px;background:#fff0a0;box-shadow:inset -4px -4px 0 var(--gold),0 0 0 2px #0b1030;left:-9px}
+.banner .rod::after{left:auto;right:-9px}
+.flag{background:var(--gold);padding:3px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 34px),0 100%);margin:0 6px}
+.flag>div{background:#141d4a;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 32px),0 100%);padding:20px 12px 58px;text-align:center;
+  background-image:repeating-linear-gradient(0deg,#0000 0 6px,#1b2768 6px 7px)}
+.flag .hi{font-family:'Press Start 2P',monospace;font-size:clamp(9px,calc(var(--side) * .045),13px);color:var(--gold);line-height:1.5;margin:0 0 12px}
+.flag p{margin:0;font-size:clamp(17px,calc(var(--side) * .095),27px);font-weight:600;line-height:1.1;color:#fff;text-wrap:balance}
+.flag .stars{color:var(--gold);letter-spacing:.4em;margin:14px 0 10px;font-size:14px}
+.flag small{display:block;font-size:clamp(14px,calc(var(--side) * .07),19px);color:#c8d0ff;margin-bottom:8px}
+#nick{font-family:'Press Start 2P',monospace;font-size:min(14px,calc((var(--side) - 66px) / 11.5));line-height:1.4;padding:10px 4px;min-height:0;width:100%;white-space:nowrap;letter-spacing:0}
+#nickok{display:block;height:1.3em;margin-top:6px;font-size:15px;color:#9fe8ff}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){.banner{animation:none}.dmg{animation-duration:.01s}.card{transition:none}}
 </style>
 </head>
 <body>
+<aside id="sideL" class="side" aria-label="Фото"><div class="photo"><img src="assets/photo.webp" alt="Фото программиста в лифте"></div></aside>
+<aside id="sideR" class="side" aria-label="Знакомство"><div class="banner"><div class="rod"></div><div class="flag"><div>
+  <div class="hi">ЭЙ, ИГРОК!</div>
+  <p>Хочешь познакомиться с самым крутым программистом?</p>
+  <div class="stars">★★★</div>
+  <small>Ник в запрещённой сети:</small>
+  <button class="btn" id="nick" title="Скопировать ник">_chern1sh_._</button>
+  <span id="nickok"></span>
+</div></div></div></aside>
 <div id="stage">
   <img id="bgimg" src="assets/bg.webp" alt="">
   <div id="view"><canvas id="cv" width="1024" height="768"></canvas></div>
@@ -707,7 +738,9 @@ $('#mute').onclick=e=>{muted=!muted;playMusic();e.currentTarget.textContent=mute
 function fit(){$('#stage').scrollTop=$('#stage').scrollLeft=0;const st=$('#stage'),B=document.body.classList,set=(k,v)=>st.style.setProperty(k,v),w=innerWidth,h=innerHeight,was=mob;
  mob=matchMedia('(pointer:coarse)').matches||w<600||h<480;const ls=mob&&w>h;B.toggle('m',mob);B.toggle('ls',ls);show($('#pad'),mob);
  if(mob!==was)$('#mhud')[mob?'append':'after']($('#wlabel'));
- if(!mob){set('--W',Math.max(280,Math.floor(Math.min(w-20,(h-24)*4/3)))+'px');st.style.removeProperty('--u');return}
+ if(!mob){const W=Math.max(280,Math.floor(Math.min(w-20,(h-24)*4/3))),side=Math.min(290,(w-W)/2-36,h*.4);set('--W',W+'px');st.style.removeProperty('--u');
+  B.toggle('sides',side>=150);document.body.style.setProperty('--W',W+'px');document.body.style.setProperty('--side',Math.round(side)+'px');return}
+ B.remove('sides');
  const vw=ls?Math.floor(Math.min(h*396/250,w-Math.max(215,w*.33))):w;set('--H',h+'px');set('--vw',vw+'px');
  set('--u',(ls?Math.min(w*.56/344,(h-76)/152):Math.min((w-46)/344,1.5))+'px');
  // background: a piece of the campus without the drawn maze, scaled to cover the screen
@@ -722,6 +755,9 @@ function fit(){$('#stage').scrollTop=$('#stage').scrollLeft=0;const st=$('#stage
   const d=Math.abs(x)>Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)];if(!held||held+''!==d+'')queued=d;held=d;heldKey='swipe';o=[e.clientX,e.clientY]});
  for(const n of['pointerup','pointercancel'])v.addEventListener(n,()=>{if(o&&heldKey==='swipe')held=null;o=null})}
 document.fonts?.ready.then(fit);
+// banner: one click copies the nickname
+$('#nick').addEventListener('click',e=>{const t=e.currentTarget.textContent,ok=$('#nickok');e.currentTarget.blur();
+ navigator.clipboard?.writeText(t).then(()=>ok.textContent='Ник скопирован!',()=>ok.textContent='Выдели и скопируй ник').catch(()=>{});setTimeout(()=>ok.textContent='',2200)});
 // a focused button can make the browser scroll the stage itself; keep it pinned
 $('#stage').addEventListener('scroll',e=>{e.currentTarget.scrollTop=e.currentTarget.scrollLeft=0});
 // in-app browsers (Telegram and others): a finger dragged over the game must not scroll, zoom or swipe the page away,
